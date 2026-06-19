@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { useTags } from '../hooks/useTags'
 
-export function TagEditor({ isOpen, onClose }) {
-  const { allTags, customTags, addCustomTag, removeCustomTag } = useTags()
+export function TagEditor({ isOpen, onClose, allTags, customTags, addCustomTag, removeCustomTag }) {
   const [input, setInput] = useState('')
 
   const handleAdd = () => {

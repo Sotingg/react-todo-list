@@ -18,14 +18,15 @@ export function todoReducer(state, action) {
     case 'ADD_TODO': {
       const { text, tags, dueDate } = action.payload
       const maxOrder = state.reduce((max, t) => Math.max(max, t.order), -1)
+      const now = Date.now()
       return [...state, {
-        id: Date.now(),
+        id: now,
         text,
         done: false,
         tags: tags || [],
         dueDate: dueDate || null,
         order: maxOrder + 1,
-        createdAt: Date.now(),
+        createdAt: now,
       }]
     }
 

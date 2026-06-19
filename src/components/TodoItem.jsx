@@ -36,7 +36,7 @@ export function TodoItem({ todo, dispatch, isSelected, onToggleSelect, dragHandl
       dispatch({ type: 'EDIT_TODO', payload: { id: todo.id, text: trimmed } })
     }
     setEditing(false)
-    setEditText(todo.text)
+    setEditText(trimmed || todo.text)
   }
 
   const cancelEdit = () => {
