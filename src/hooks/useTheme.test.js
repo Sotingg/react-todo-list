@@ -87,4 +87,31 @@ describe('useTheme', () => {
     act(() => result.current.setTheme('system'))
     expect(localStorage.getItem('theme')).toBe('system')
   })
+
+  it('does not crash when localStorage.getItem throws', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('localStorage unavailable')
+    })
+
+    const { result } = renderHook(() => useTheme())
+    expect(result.current.theme).toBe('system')
+  })
+
+  it('does not crash when localStorage.setItem throws', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('localStorage unavailable')
+    })
+
+    const { result } = renderHook(() => useTheme())
+
+    act(() => result.current.setTheme('dark'))
+    expect(result.current.theme).toBe('dark')
+
+    act(() => result.current.cycleTheme())
+    // dark -> system (index 1 -> (1+1)%3 = 2)
+    expect(result.current.theme).toBe('system')
+
+    act(() => result.current.cycleTheme())
+    expect(result.current.theme).toBe('light')
+  })
 })

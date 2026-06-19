@@ -3,6 +3,15 @@ import { useState, useEffect, useCallback } from 'react'
 const STORAGE_KEY = 'theme'
 const MODES = ['light', 'dark', 'system']
 
+function loadTheme() {
+  try { return localStorage.getItem(STORAGE_KEY) }
+  catch { return null }
+}
+function saveTheme(value) {
+  try { localStorage.setItem(STORAGE_KEY, value) }
+  catch { /* degrade gracefully */ }
+}
+
 function getSystemPreference() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
@@ -17,7 +26,7 @@ function applyTheme(resolved) {
 
 export function useTheme() {
   const [theme, setThemeState] = useState(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
+    const stored = loadTheme()
     return stored && MODES.includes(stored) ? stored : 'system'
   })
 
@@ -38,14 +47,14 @@ export function useTheme() {
 
   const setTheme = useCallback((mode) => {
     setThemeState(mode)
-    localStorage.setItem(STORAGE_KEY, mode)
+    saveTheme(mode)
   }, [])
 
   const cycleTheme = useCallback(() => {
     setThemeState(prev => {
       const idx = MODES.indexOf(prev)
       const next = MODES[(idx + 1) % MODES.length]
-      localStorage.setItem(STORAGE_KEY, next)
+      saveTheme(next)
       return next
     })
   }, [])
